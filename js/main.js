@@ -51,3 +51,11 @@ if (form) {
     form.querySelector('.sent').hidden = false;
   });
 }
+
+// Fade the page to the dark palette once the closing section comes into view
+const cta = document.querySelector('.cta-grid');
+if (cta) {
+  new IntersectionObserver(([entry]) => {
+    document.documentElement.classList.toggle('dark-end', entry.isIntersecting || entry.boundingClientRect.top < 0);
+  }, { rootMargin: '0px 0px -35% 0px' }).observe(cta.closest('.cta'));
+}

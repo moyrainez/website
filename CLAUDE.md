@@ -17,6 +17,10 @@ Websites I like the look of:
 - https://palmofferonia.com/
 - https://www.madebyzoe.co/
 
+# My preview
+- My preview lives at http://localhost:8080 and refreshes by itself whenever a file changes.
+- Keep it running while we work. If it isn't running when I start a conversation, start it: run `python3 .claude/preview.py` from this folder (its settings are saved as "website" in .claude/launch.json).
+
 # How to work with me
 - After every change, check it yourself in your preview, then tell me in one or two sentences what you changed.
 - Only change what I ask for. If you think something else should change, ask me first.
