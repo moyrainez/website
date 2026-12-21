@@ -4,15 +4,18 @@
    ========================================================== */
 
 :root {
-  --bg: #f4f1ea;          /* warm off-white */
-  --bg-soft: #ebe5da;     /* slightly darker paper for quiet sections */
-  --ink: #1e1a17;         /* near-black text */
-  --ink-soft: #6b625a;    /* grey-brown for secondary text */
-  --accent: #9a4f3f;      /* muted rose-rust, used sparingly */
-  --line: rgba(30, 26, 23, .55);
-  --line-soft: rgba(30, 26, 23, .16);
+  --bg: #f2ecdd;          /* light cream */
+  --bg-soft: #eae0c7;     /* cream (palette) */
+  --sage: #c2c39c;        /* sage (palette), for a few calm sections */
+  --ink: #4d3f15;         /* dark olive-brown (palette), main text */
+  --ink-soft: #7d6f4c;    /* softer olive for secondary text */
+  --accent: #806624;      /* ochre (palette): doodles and handwriting */
+  --line: rgba(77, 63, 21, .5);
+  --line-soft: rgba(77, 63, 21, .16);
 
-  --font: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;   /* body text */
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif;                     /* headlines */
+  --hand: "Reenie Beanie", "Bradley Hand", cursive;                            /* handwritten notes */
 
   --wrap: 1360px;
   --pad: clamp(1.25rem, 3vw, 2.25rem);
@@ -40,23 +43,30 @@ a { color: inherit; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--bg); padding: .5rem 1rem; z-index: 99; }
 
 /* ---------- Type ---------- */
-h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.02em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.04; letter-spacing: -.01em; }
 .it { font-style: italic; }
 .label {
   display: inline-flex; align-items: center; gap: .6rem;
   font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
 }
-.label .star { width: 13px; height: 13px; color: var(--accent); flex: none; }
+.label .spark { width: 12px; height: 12px; }
 .muted { color: var(--ink-soft); }
 .lead { font-size: clamp(1.15rem, 1.5vw, 1.3rem); line-height: 1.55; }
 .big {
-  font-style: italic; font-weight: 400;
-  font-size: clamp(2.2rem, 4.6vw, 4.3rem); line-height: 1.06; letter-spacing: -.03em;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1.02; letter-spacing: -.015em;
 }
 .huge {
-  font-style: italic; font-weight: 400;
-  font-size: clamp(2.8rem, 7.5vw, 7rem); line-height: .98; letter-spacing: -.035em;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(3.2rem, 8.5vw, 8rem); line-height: .95; letter-spacing: -.02em;
 }
+
+/* handwritten notes and doodles */
+.hand { font-family: var(--hand); color: var(--accent); font-size: 2.15rem; line-height: 1; letter-spacing: .01em; display: inline-block; }
+.doodle, .doodle-arrow, .squiggle, .spark, .logo-sun { color: var(--accent); flex: none; }
+.hand-note { position: relative; display: inline-flex; align-items: center; gap: .5rem; transform: rotate(-4deg); }
+.hand-note .doodle-arrow { width: 64px; height: 34px; }
+.squiggle { display: block; width: 180px; height: 22px; margin: .4rem auto 0; }
 .star { display: inline-block; vertical-align: middle; }
 
 /* ---------- Header ---------- */
@@ -65,9 +75,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   height: 84px; border-bottom: 1px solid var(--line);
 }
-.logo { grid-column: 2; grid-row: 1; text-decoration: none; display: inline-flex; align-items: center; gap: .55rem; font-style: italic; font-size: 1.55rem; letter-spacing: -.02em; line-height: 1; }
-.logo .star { width: 18px; height: 18px; color: var(--accent); transition: transform .8s ease; }
-.logo:hover .star { transform: rotate(90deg); }
+.logo { grid-column: 2; grid-row: 1; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.9rem; line-height: 1; }
+.logo .logo-sun { width: 26px; height: 26px; transition: transform 1.2s ease; }
+.logo:hover .logo-sun { transform: rotate(60deg); }
 .menu { grid-column: 1; grid-row: 1; display: flex; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }
 .menu a, .nav-cta, .menu-toggle {
   text-decoration: none; font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
@@ -80,7 +90,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 
 @media (max-width: 860px) {
   .nav { height: 68px; }
-  .logo { font-size: 1.3rem; }
+  .logo { font-size: 1.55rem; }
+  .logo .logo-sun { width: 21px; height: 21px; }
   .menu-toggle { display: block; }
   .nav-cta { padding: .55rem .8rem; font-size: .66rem; letter-spacing: .14em; }
   .menu {
@@ -90,7 +101,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
   }
   .menu.open { transform: none; }
   .menu li { border-bottom: 1px solid var(--line-soft); }
-  .menu a { display: block; padding: 1.1rem 0; font-size: 1.6rem; font-style: italic; letter-spacing: -.01em; text-transform: none; font-weight: 400; border: 0; }
+  .menu a { display: block; padding: 1.1rem 0; font-family: var(--serif); font-size: 1.9rem; font-style: italic; letter-spacing: -.01em; text-transform: none; font-weight: 400; border: 0; }
 }
 @media (max-width: 400px) { .nav-cta { display: none; } }
 
@@ -114,6 +125,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 .section { padding: var(--space) 0; }
 .section-tight { padding: calc(var(--space) * .6) 0; }
 .soft { background: var(--bg-soft); }
+.sage { background: var(--sage); }
+.sage .muted, .sage .step p { color: #5b5232; }
+.sage .step { border-color: rgba(77, 63, 21, .25); }
 .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .section-head p { margin: 0; max-width: 28rem; justify-self: end; }
@@ -141,8 +155,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 
 /* centred statement with ornament */
 .statement { text-align: center; }
-.statement .orn { width: 38px; height: 38px; color: var(--ink); margin: 0 auto; display: block; }
-.statement p { font-style: italic; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.2; letter-spacing: -.025em; max-width: 26ch; margin: 2.5rem auto 0; }
+.statement .doodle { width: 74px; height: 74px; margin: 0 auto; display: block; }
+.statement p { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.12; letter-spacing: -.01em; max-width: 25ch; margin: 2.5rem auto 0; text-wrap: balance; }
 
 /* ---------- Project cards ---------- */
 .projects-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
@@ -153,7 +167,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 .project-card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .project-card:hover .media img { transform: scale(1.03); }
 .project-card .meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; }
-.project-card h3 { font-style: italic; font-size: clamp(1.7rem, 2.8vw, 2.5rem); margin-top: .9rem; }
+.project-card h3 { font-style: italic; font-size: clamp(2rem, 3.2vw, 2.9rem); margin-top: .9rem; }
 .project-card p { margin: .5rem 0 0; color: var(--ink-soft); max-width: 34rem; }
 .project-card[hidden] { display: none; }
 @media (max-width: 700px) {
@@ -198,11 +212,11 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 }
 
 /* ---------- Clients ---------- */
-.clients { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.8rem; font-style: italic; font-size: clamp(1.2rem, 2vw, 1.6rem); margin-top: 2.5rem; }
+.clients { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.8rem; font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 2.5rem; }
 
 /* ---------- CTA ---------- */
 .cta { text-align: center; padding: var(--space) 0; border-top: 1px solid var(--line); }
-.cta .orn { width: 30px; height: 30px; color: var(--accent); margin: 0 auto 2.2rem; display: block; }
+.cta .hand { font-size: 2.2rem; transform: rotate(-3deg); margin-bottom: .8rem; }
 .cta p { max-width: 30rem; margin: 1.8rem auto 2.6rem; color: var(--ink-soft); }
 
 /* ---------- Page heading (inner pages) ---------- */
@@ -226,7 +240,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 .quote-pair { margin-top: 2.5rem; border-top: 1px solid var(--line); }
 .quote-pair blockquote { margin: 0; padding: 1.5rem 0; border-bottom: 1px solid var(--line-soft); }
 .quote-pair .label { color: var(--ink-soft); display: flex; margin-bottom: .6rem; }
-.quote-pair .after q { font-style: italic; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.02em; }
+.quote-pair .after q { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.02em; }
 .reviews { display: flex; gap: 3rem; flex-wrap: wrap; }
 .review .dots { letter-spacing: .25em; color: var(--accent); }
 @media (max-width: 860px) { .project-intro { grid-template-columns: 1fr; } }
@@ -289,7 +303,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 .details { border-top: 1px solid var(--line); }
 .details > div { padding: 1.4rem 0; border-bottom: 1px solid var(--line-soft); }
 .details .label { color: var(--ink-soft); display: flex; margin-bottom: .4rem; }
-.details a, .details p { font-size: 1.25rem; font-style: italic; margin: 0; text-decoration: none; display: block; letter-spacing: -.01em; }
+.details a, .details p { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; font-style: italic; margin: 0; text-decoration: none; display: block; letter-spacing: -.01em; }
 .details a:hover { text-decoration: underline; }
 @media (max-width: 860px) { .contact-grid, .form .row { grid-template-columns: 1fr; } }
 
@@ -297,7 +311,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 .site-footer { padding: 0 0 2rem; }
 .site-footer .wrap > .rule { margin-bottom: clamp(3rem, 6vw, 5rem); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-.site-footer .logo { font-size: 2.2rem; }
+.site-footer .logo { font-size: 2.6rem; }
+.site-footer .logo .logo-sun { width: 34px; height: 34px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { margin: .35rem 0; }
 .site-footer a { text-decoration: none; }
@@ -310,3 +325,16 @@ h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.08; letter-spacing: -.0
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1.1s ease, transform 1.1s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+/* ---------- Handwritten touches: placement ---------- */
+.intro .wrap { position: relative; }
+.intro .hand-note { position: absolute; right: var(--pad); top: clamp(5rem, 12vw, 10rem); }
+.intro .hand-note .doodle { width: 66px; height: 66px; }
+.intro .hand-note .hand { font-size: 2.6rem; }
+.section-head .hand-note { margin-top: 1rem; }
+.section-head .hand-note .doodle-arrow { width: 44px; height: 40px; }
+.about-portrait .hand { margin-top: 1rem; transform: rotate(-3deg); }
+.signature { font-family: var(--hand); color: var(--accent); font-size: 3rem; line-height: 1; margin: 1.5rem 0 0; transform: rotate(-4deg); display: inline-block; }
+.next-project .hand { display: block; }
+.page-head .hand-note { margin-top: 1.5rem; }
+@media (max-width: 900px) { .intro .hand-note { position: static; margin-top: 2.5rem; } }
