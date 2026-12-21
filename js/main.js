@@ -30,6 +30,10 @@ chips.forEach((chip) => chip.addEventListener('click', () => {
   document.querySelectorAll('[data-tags]').forEach((card) => {
     card.hidden = f !== 'all' && !card.dataset.tags.split(' ').includes(f);
   });
+  // hide a client's heading when none of its projects match
+  document.querySelectorAll('.client-group').forEach((g) => {
+    g.hidden = !g.querySelector('[data-tags]:not([hidden])');
+  });
 }));
 
 // Contact form: opens the visitor's email app with the message filled in
@@ -58,4 +62,9 @@ if (cta) {
   new IntersectionObserver(([entry]) => {
     document.documentElement.classList.toggle('dark-end', entry.isIntersecting || entry.boundingClientRect.top < 0);
   }, { rootMargin: '0px 0px -35% 0px' }).observe(cta.closest('.cta'));
+}
+
+// Respect people who prefer less movement: stop background videos
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 }
