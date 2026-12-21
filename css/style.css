@@ -14,7 +14,7 @@
   --line-soft: rgba(77, 63, 21, .16);
 
   --font: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;   /* body text */
-  --serif: "Cormorant Garamond", Garamond, Georgia, serif;                     /* headlines */
+  --serif: "EB Garamond", Garamond, Georgia, serif;                     /* headlines */
   --hand: "Reenie Beanie", "Bradley Hand", cursive;                            /* handwritten notes */
 
   --wrap: 1360px;
@@ -328,13 +328,23 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height
 
 /* ---------- Handwritten touches: placement ---------- */
 .intro .wrap { position: relative; }
-.intro .hand-note { position: absolute; right: var(--pad); top: clamp(5rem, 12vw, 10rem); }
-.intro .hand-note .doodle { width: 66px; height: 66px; }
-.intro .hand-note .hand { font-size: 2.6rem; }
-.section-head .hand-note { margin-top: 1rem; }
-.section-head .hand-note .doodle-arrow { width: 44px; height: 40px; }
 .about-portrait .hand { margin-top: 1rem; transform: rotate(-3deg); }
 .signature { font-family: var(--hand); color: var(--accent); font-size: 3rem; line-height: 1; margin: 1.5rem 0 0; transform: rotate(-4deg); display: inline-block; }
 .next-project .hand { display: block; }
 .page-head .hand-note { margin-top: 1.5rem; }
-@media (max-width: 900px) { .intro .hand-note { position: static; margin-top: 2.5rem; } }
+
+/* ---------- Calmer type: upright serif headlines, one-line section headings ---------- */
+h1, h2, h3 { font-weight: 400; }
+.big, .huge, .section-head h2, .project-card h3, .service h3, .step h3, .gallery-title h2,
+.about-text h2, .clients, .details a, .details p, .next-project .big { font-style: normal; font-weight: 400; }
+@media (max-width: 860px) { .menu a { font-style: normal; } }
+
+.section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.section-head h2 { font-size: clamp(2.1rem, 3.6vw, 3.2rem); margin: 0; }
+.section-head p { margin: 0; max-width: 30rem; }
+
+/* big handwritten line at the top of the home page */
+.hero-hand { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1.4rem); margin: 0 0 clamp(2rem, 4vw, 3rem); transform: rotate(-2deg); transform-origin: left center; }
+.hero-hand .hand { font-size: clamp(3.4rem, 8.5vw, 7.6rem); line-height: .9; }
+.hero-hand .doodle { width: clamp(56px, 8vw, 110px); height: clamp(56px, 8vw, 110px); }
+.intro .big { font-size: clamp(2rem, 3.6vw, 3.3rem); max-width: 24ch; margin-top: 0; }

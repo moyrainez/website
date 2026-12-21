@@ -9,6 +9,14 @@ This is my website. It will be published at studiohelder.eu using GitHub Pages. 
 - Never delete or rename the file called CNAME. It connects my web address.
 - Everything in this folder becomes public, so never put private information here.
 
+# Inspiration
+Websites I like the look of:
+- https://jackyboehm.com/
+- https://orchardstreet.com.au/
+- https://www.themakehaus.com.au/
+- https://palmofferonia.com/
+- https://www.madebyzoe.co/
+
 # How to work with me
 - After every change, check it yourself in your preview, then tell me in one or two sentences what you changed.
 - Only change what I ask for. If you think something else should change, ask me first.
