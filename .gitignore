@@ -1,0 +1,6 @@
+# Original pictures and documents stay on this computer only.
+# Only the web-sized copies in images/web are published.
+images/*
+!images/web/
+.DS_Store
+.claude/

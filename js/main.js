@@ -1,0 +1,53 @@
+// Small helpers for the whole site: mobile menu, header line, reveal-on-scroll,
+// project filters and the contact form.
+
+// Mobile menu
+const toggle = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.menu');
+if (toggle && menu) {
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? 'Close' : 'Menu';
+  });
+}
+
+// Thin line under the header once you scroll
+const header = document.querySelector('.site-header');
+addEventListener('scroll', () => header && header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+// Fade sections in as they come into view
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// Project filters (projects page)
+const chips = document.querySelectorAll('.chip');
+chips.forEach((chip) => chip.addEventListener('click', () => {
+  chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
+  const f = chip.dataset.filter;
+  document.querySelectorAll('[data-tags]').forEach((card) => {
+    card.hidden = f !== 'all' && !card.dataset.tags.split(' ').includes(f);
+  });
+}));
+
+// Contact form: opens the visitor's email app with the message filled in
+const form = document.querySelector('#contact-form');
+if (form) {
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const d = new FormData(form);
+    const subject = `Introduction — ${d.get('name')}${d.get('organisation') ? ' (' + d.get('organisation') + ')' : ''}`;
+    const body = [
+      `Name: ${d.get('name')}`,
+      `Email: ${d.get('email')}`,
+      d.get('organisation') ? `Organisation: ${d.get('organisation')}` : '',
+      `Interested in: ${d.get('topic')}`,
+      '',
+      d.get('message'),
+    ].filter((l) => l !== '').join('\n');
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.querySelector('.sent').hidden = false;
+  });
+}
