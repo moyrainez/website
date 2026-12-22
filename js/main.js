@@ -68,3 +68,19 @@ if (cta) {
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 }
+
+// Carousels (one social post with several slides): arrows and dots follow the swipe
+document.querySelectorAll('.carousel').forEach((c) => {
+  const track = c.querySelector('.carousel-track');
+  const slides = track.children.length;
+  const prev = c.querySelector('.prev'), next = c.querySelector('.next');
+  const dots = c.querySelectorAll('.carousel-dots span');
+  const update = () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach((d, n) => d.classList.toggle('on', n === i));
+    prev.hidden = i === 0; next.hidden = i === slides - 1;
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+});
