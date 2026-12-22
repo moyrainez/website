@@ -432,3 +432,12 @@ html.dark-end {
 
 /* Phone mock-ups: only the phone shows, no white box around it */
 .gallery figure.phone img { -webkit-mask: url(/images/web/phone-mask.png) center / 100% 100% no-repeat; mask: url(/images/web/phone-mask.png) center / 100% 100% no-repeat; }
+
+/* Header photo that shows more of its lower part, and a small photo credit under it */
+.cover-low img { object-position: 50% 80%; }
+.cover-credit { margin-top: .7rem; font-size: .68rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.gallery figure.w5 { grid-column: span 5; }
+@media (max-width: 760px) {
+  .gallery figure.w5 { grid-column: span 12; }
+  .gallery figure.m6 { grid-column: span 6; }
+}
