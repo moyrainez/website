@@ -84,3 +84,19 @@ document.querySelectorAll('.carousel').forEach((c) => {
   prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
   next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
 });
+
+// Reels: play on hover (computer) or tap (phone), pause when you leave
+document.querySelectorAll('.reel').forEach((r) => {
+  const v = r.querySelector('video');
+  const play = () => { v.play(); r.classList.add('playing'); };
+  const stop = () => { v.pause(); r.classList.remove('playing'); };
+  r.addEventListener('mouseenter', play);
+  r.addEventListener('mouseleave', stop);
+  r.addEventListener('click', () => (v.paused ? play() : stop()));
+});
+
+// Before/after sliders: move the dividing line with the hidden range control
+document.querySelectorAll('.compare').forEach((c) => {
+  const r = c.querySelector('input[type=range]');
+  r.addEventListener('input', () => c.style.setProperty('--pos', r.value + '%'));
+});

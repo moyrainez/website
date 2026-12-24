@@ -441,3 +441,49 @@ html.dark-end {
   .gallery figure.w5 { grid-column: span 12; }
   .gallery figure.m6 { grid-column: span 6; }
 }
+/* White printed pages get a thin edge so they don't melt into the background */
+.carousel.paper { outline: 1px solid var(--line-soft); }
+.carousel.paper .carousel-btn { background: #4d3f15; color: #f2ecdd; }
+.carousel.paper .carousel-dots span { background: rgba(77,63,21,.25); }
+.carousel.paper .carousel-dots span.on { background: #4d3f15; }
+/* Carousels with photos of slightly different shapes: crop all slides to one shape */
+.carousel[style*="--ar"] .carousel-track img { aspect-ratio: var(--ar); object-fit: cover; height: auto; }
+
+/* Reels: a row of vertical videos that play when you hover or tap them */
+.reels { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(1rem, 2vw, 1.6rem); }
+.reel { margin: 0; position: relative; cursor: pointer; }
+.reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: var(--bg-soft); }
+.reel-play { position: absolute; left: 50%; top: calc(50% - 1rem); transform: translate(-50%, -50%); width: 3rem; height: 3rem; border-radius: 50%; background: rgba(242,236,221,.9); color: #4d3f15; display: grid; place-items: center; font-size: .9rem; padding-left: .15rem; pointer-events: none; transition: opacity .25s; }
+.reel.playing .reel-play { opacity: 0; }
+.reel figcaption { font-size: .68rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; margin-top: .8rem; color: var(--ink-soft); }
+.reel-hint { margin: 0; font-size: .85rem; }
+@media (max-width: 860px) { .reels { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .reels { grid-template-columns: repeat(2, 1fr); } }
+
+/* Before/after slider: drag the line to compare two pictures */
+.compare { position: relative; overflow: hidden; user-select: none; touch-action: pan-y; }
+.compare img { width: 100%; display: block; }
+.compare .compare-after { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--pos)); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(30,24,8,.35); pointer-events: none; }
+.compare-line span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #4d3f15; color: #f2ecdd; display: grid; place-items: center; font-size: .9rem; letter-spacing: .1em; }
+.compare-tag { position: absolute; bottom: .7rem; padding: .25rem .55rem; background: rgba(77,63,21,.85); color: #f2ecdd; font-size: .6rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; pointer-events: none; }
+.compare-tag.before { left: .7rem; }
+.compare-tag.after { right: .7rem; }
+.compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; }
+.compare input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 3rem; height: 100vh; cursor: ew-resize; }
+.compare input[type=range]::-moz-range-thumb { width: 3rem; height: 100vh; border: 0; cursor: ew-resize; }
+/* Keep carousel dots visible on white pages too */
+.carousel-dots span { box-shadow: 0 0 0 1px rgba(30,24,8,.28); }
+
+/* Phone frame drawn in CSS, styled like the phone mock-ups elsewhere, with a full screenshot inside */
+.gallery figure.w7 { grid-column: span 7; }
+@media (max-width: 760px) { .gallery figure.w7 { grid-column: span 12; } }
+.phone-frame { position: relative; max-width: 19rem; margin: 0 auto; padding: .55rem; border-radius: 2.9rem; background: #111; box-shadow: 0 0 0 3px #b8aed6, 0 0 0 4px #8d84ad, 0 18px 40px rgba(30,24,8,.18); }
+.phone-frame .compare { border-radius: 2.4rem; }
+.phone-island { position: absolute; top: 1.15rem; left: 50%; transform: translateX(-50%); width: 28%; height: 1.45rem; border-radius: 1rem; background: #111; pointer-events: none; }
+.phone-frame .compare-tag { bottom: 1.4rem; }
+.phone-frame .compare-tag.before { left: 1.1rem; }
+.phone-frame .compare-tag.after { right: 1.1rem; }
+.gallery figcaption.phone-caption { text-align: center; margin-top: 1.2rem; }
+.carousel[style*="--fit"] .carousel-track img { object-fit: var(--fit); background: var(--bg-soft); }
