@@ -487,3 +487,6 @@ html.dark-end {
 .phone-frame .compare-tag.after { right: 1.1rem; }
 .gallery figcaption.phone-caption { text-align: center; margin-top: 1.2rem; }
 .carousel[style*="--fit"] .carousel-track img { object-fit: var(--fit); background: var(--bg-soft); }
+
+/* Galleries where every photo gets the same shape */
+.gallery.even img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
